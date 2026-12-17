@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Recruitment Fraud Detector</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+
+<body>
+    <!-- Background Glow Effects -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="lga" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#4a68ff" />
+                                <stop offset="1" stop-color="#0b2fff" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="40" height="40" rx="11" fill="url(#lga)" />
+                        <path d="M20 8.5l9 3.3v7.2c0 5.6-3.7 9.9-9 12-5.3-2.1-9-6.4-9-12v-7.2z" fill="#fff" />
+                        <path d="M15.8 20.2l3 3 5.6-6" stroke="#0b2fff" stroke-width="2.4" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Fraud Detector</h1>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="scanner">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z"
+                            stroke-linecap="round" />
+                    </svg>
+                    Job Scanner
+                </button>
+                <button class="tab-btn" data-tab="simulator">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M10 20H4C2.89543 20 2 19.1046 2 18V6C2 4.89543 2.89543 4 4 4H20C21.1046 4 22 4.89543 22 6V10M16 19L19 22L22 19M19 14V22"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Extension Simulator
+                </button>
+                <button class="tab-btn" data-tab="verified">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Verified Jobs
+                </button>
+            </nav>
+
+            <a class="cta" href="#install">Add to Chrome</a>
+            <div class="system-status" id="system-status-indicator">
+                <span class="status-dot pulsing-green"></span>
+                <span class="status-label">Engine Ready</span>
+            </div>
+        </header>
+
+        <div class="hero">
+
+            <h2>Check any <span class="grad">job posting</span> before you apply</h2>
+            <p>Get a trust score and clear red flags for any job posting, right on the page you are reading.</p>
+            <div class="row"><a class="cta" href="extension.zip" download
+                    onclick="document.getElementById('install').scrollIntoView()">Add extension to Chrome</a><a
+                    class="cta alt" href="#tool">Scan a job here</a></div>
+            <p class="fine">Powered by Gemini AI · Works right on the job page</p>
+        </div>
+        <div id="tool"></div>
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- SECTION 1: JOB SCANNER -->
+            <section class="tab-content active" id="tab-scanner">
+                <div class="scanner-grid" data-step="1">
+                    <div class="workspace-bar"><span class="wdots"><i></i><i></i><i></i></span><b>Job Scanner</b><span
+                            class="wsteps"><em>1 Paste</em><em>2 Analyze</em><em>3 Verdict</em></span></div>
+
+                    <!-- Left: Scan Form -->
+                    <div class="glass-card scanner-card">
+                        <div class="card-header">
+                            <h2>Scan a job posting</h2>
+                            <p>Paste the details of any job posting to verify its authenticity with Gemini AI.</p>
+                        </div>
+
+
+
+                        <form id="scan-form">
+                            <!-- Raw Text Field -->
+                            <div class="input-group-container active" id="input-container-text">
+                                <label for="job-text">Paste Job Posting Details (Description, Email, Pay Info,
+                                    etc.)</label>
+                                <textarea id="job-text"
+                                    placeholder="Paste the job posting you want to check — description, recruiter email, pay details..."
+                                    rows="10"></textarea>
+                            </div>
+
+                            <!-- URL Field -->
+                            <div class="input-group-container" id="input-container-url">
+                                <label for="job-url">Job Posting Link</label>
+                                <div class="url-input-wrapper">
+                                    <input type="url" id="job-url"
+                                        placeholder="https://www.linkedin.com/jobs/view/12345678">
+                                </div>
+                            </div>
+
+                            <!-- File Upload Area -->
+                            <div class="input-group-container" id="input-container-file">
+                                <label>Upload PDF or Screenshot of Job Offer</label>
+                                <div class="file-dropzone" id="file-dropzone">
+                                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor"
+                                        stroke-width="1.5">
+                                        <path d="M12 16V8M12 8L9 11M12 8L15 11" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                        <path
+                                            d="M3 15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    <p class="dropzone-title">Drag & drop your file here</p>
+                                    <p class="dropzone-subtitle">Supports PDF, PNG, JPG (Max 5MB)</p>
+                                    <input type="file" id="file-input" accept="image/*,application/pdf"
+                                        style="display: none;">
+                                    <button type="button" class="btn btn-secondary select-file-btn"
+                                        id="select-file-btn">Choose File</button>
+                                </div>
+                                <div class="selected-file-display" id="selected-file-display" style="display: none;">
+                                    <span class="file-name" id="selected-file-name">my_job_offer.png</span>
+                                    <button type="button" class="remove-file-btn" id="remove-file-btn">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M18 6L6 18M6 6L18 18" stroke-linecap="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Submit Area -->
+                            <div class="form-actions composer-bar">
+                                <div class="input-method-toggles">
+                                    <button type="button" class="method-toggle active" data-method="text">Text</button>
+                                    <button type="button" class="method-toggle" data-method="url">Link</button>
+                                    <button type="button" class="method-toggle" data-method="file">Screenshot or
+                                        PDF</button>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="scan-submit-btn">
+                                    <span class="btn-text">Analyze Job Integrity</span>
+                                    <div class="loader-spinner" style="display: none;"></div>
+                                </button>
+                            </div>
+                            <div class="quick-test-scenarios">
+                                <span class="try">Try a sample:</span>
+                                <div class="scenario-chips">
+                                    <button class="chip chip-safe" data-scenario="safe">Safe (Big Tech)</button>
+                                    <button class="chip chip-caution" data-scenario="caution">Caution (Vague
+                                        Hire)</button>
+                                    <button class="chip chip-fraud" data-scenario="fraud">Fraud (Payment
+                                        Required)</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right: Results Card -->
+                    <div class="results-card-container">
+                        <div class="glass-card result-placeholder" id="result-placeholder">
+                            <div class="placeholder-icon">
+                                <svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="lgc" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0" stop-color="#4a68ff" />
+                                            <stop offset="1" stop-color="#0b2fff" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="40" height="40" rx="11" fill="url(#lgc)" />
+                                    <path d="M20 8.5l9 3.3v7.2c0 5.6-3.7 9.9-9 12-5.3-2.1-9-6.4-9-12v-7.2z"
+                                        fill="#fff" />
+                                    <path d="M15.8 20.2l3 3 5.6-6" stroke="#0b2fff" stroke-width="2.4" fill="none"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <h3>Your results will appear here</h3>
+                            <p>Paste a posting and run the scan, or try a sample below to see what a verdict looks like.
+                            </p>
+
+                            <!-- Quick Scenarios Cards -->
+
+                        </div>
+
+                        <!-- Full Verdict Card (Hidden Initially) -->
+                        <div class="glass-card verdict-card" id="verdict-card" style="display: none;">
+                            <div class="vc-top">
+                                <div class="score-section">
+                                    <div class="radial-score-container">
+                                        <svg viewBox="0 0 100 100" class="score-svg">
+                                            <circle cx="50" cy="50" r="42" class="score-bg-circle" />
+                                            <circle cx="50" cy="50" r="42" class="score-value-circle"
+                                                id="score-meter-circle" />
+                                        </svg>
+                                        <div class="score-text-overlay">
+                                            <span class="score-number" id="card-score-number">98</span>
+                                            <span class="score-label">Trust Score</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="vc-main">
+                                    <div class="verdict-header">
+                                        <div class="verdict-badge" id="card-verdict-badge">SAFE</div>
+                                        <div class="badge-engine" id="card-engine-badge">SIMULATED</div>
+                                    </div>
+                                    <div class="detail-block vc-summary">
+                                        <h3>Forensic Summary</h3>
+                                        <p id="card-summary">Legitimate posting matched directly to verified corporate
+                                            domains with standardized hiring processes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="vc-lists">
+                                <div class="detail-block" id="card-pros-block" style="display: none;">
+                                    <h3>Positive Signals (Pros)</h3>
+                                    <ul class="pros-list" id="card-pros-list">
+                                        <!-- Pros list items appended here -->
+                                    </ul>
+                                </div>
+                                <div class="detail-block" id="card-redflags-block">
+                                    <h3>Risk Factors Detected</h3>
+                                    <ul class="risk-list" id="card-risk-list">
+                                        <!-- Risk list items appended here -->
+                                    </ul>
+                                </div>
+                                <div class="detail-block" id="card-missing-block" style="display: none;">
+                                    <h3>Missing Factors (For a Genuine Post)</h3>
+                                    <ul class="missing-list" id="card-missing-list">
+                                        <!-- Missing factors list items appended here -->
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="detail-block vc-action">
+                                <h3>Action Plan</h3>
+                                <p id="card-action">Apply only through official company website. Do not supply SSN or
+                                    personal banking details prior to contract.</p>
+                            </div>
+                            <div class="card-footer-actions">
+                                <button class="btn btn-primary" id="verdict-action-btn">Apply Securely Now</button>
+                                <button class="btn btn-secondary" id="verdict-report-btn">Report / Block Job</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: EXTENSION SIMULATOR -->
+            <section class="tab-content" id="tab-simulator">
+                <div class="simulator-intro">
+                    <h2>See the extension in action</h2>
+                    <p>Pick a job board, then scan the posting to see its trust score without leaving the page.</p>
+                </div>
+
+                <div class="simulator-layout">
+                    <!-- Left: Fake Browser Tab -->
+                    <div class="fake-browser">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <div class="browser-tabs-row">
+                                <button class="browser-tab active" data-sim-tab="linkedin">
+                                    <span class="tab-icon linkedin-icon">in</span> LinkedIn Jobs
+                                </button>
+                                <button class="browser-tab" data-sim-tab="indeed">
+                                    <span class="tab-icon indeed-icon">I</span> Indeed Hiring
+                                </button>
+                                <button class="browser-tab" data-sim-tab="shady">
+                                    <span class="tab-icon shady-icon">⚠️</span> DailyWork Classifieds
+                                </button>
+                            </div>
+                        </div>
+                        <div class="browser-address-bar">
+                            <span class="lock-icon">🔒</span>
+                            <input type="text" id="browser-url-field"
+                                value="https://www.linkedin.com/jobs/view/google-software-engineer-548" readonly>
+                        </div>
+                        <div class="browser-viewport">
+
+                            <!-- Sub-Tab: LinkedIn Google Job -->
+                            <div class="sim-page-content active" id="sim-page-linkedin">
+                                <div class="linkedin-mock-job">
+                                    <div class="mock-job-header">
+                                        <div class="company-logo-placeholder logo-google">G</div>
+                                        <div class="job-meta-text">
+                                            <h3>Staff Software Engineer</h3>
+                                            <p class="company-name">Google LLC • Mountain View, CA</p>
+                                            <p class="post-time">Posted 2 hours ago • 45 applicants</p>
+                                        </div>
+                                    </div>
+                                    <div class="mock-job-body">
+                                        <h4>About the job</h4>
+                                        <p>Google's software engineers develop the next-generation technologies that
+                                            change how billions of users connect, explore, and interact with information
+                                            and one another.</p>
+                                        <p><strong>Key Qualifications:</strong></p>
+                                        <ul>
+                                            <li>Bachelor's degree in Computer Science or equivalent practical
+                                                experience.</li>
+                                            <li>4+ years of software development experience with Python, Go, or Java.
+                                            </li>
+                                            <li>Experience with cloud native services and distributed architecture
+                                                databases.</li>
+                                        </ul>
+                                        <p><strong>How to apply:</strong> Please click through to the official
+                                            google.com/careers portal to submit your resume, transcripts, and
+                                            portfolios.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sub-Tab: Indeed Caution Job -->
+                            <div class="sim-page-content" id="sim-page-indeed">
+                                <div class="indeed-mock-job">
+                                    <div class="mock-job-header">
+                                        <div class="company-logo-placeholder logo-indeed">N</div>
+                                        <div class="job-meta-text">
+                                            <h3>Virtual Assistant / Operations Associate</h3>
+                                            <p class="company-name">NovaGrowth Startups • Remote (US)</p>
+                                            <p class="post-time">Urgent Hire • Commission options available</p>
+                                        </div>
+                                    </div>
+                                    <div class="mock-job-body">
+                                        <h4>Job Description</h4>
+                                        <p>NovaGrowth is expanding rapidly and we need a flexible, enthusiastic Virtual
+                                            Assistant. Responsibilities include sorting calendar appointments,
+                                            coordinating dynamic customer tasks, and running local errands.</p>
+                                        <p>Must be self-motivated, have access to a home computer, and be willing to
+                                            work under urgent schedules. High growth potential.</p>
+                                        <p><strong>Requirements:</strong> No previous office experience required. High
+                                            school diploma.</p>
+                                        <p><strong>Salary:</strong> Up to $4,500/month part-time depending on projects
+                                            completed.</p>
+                                        <p><strong>To apply:</strong> Send your details directly to
+                                            novagrowth-recruiter@yahoo.com so our representative can review it today.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sub-Tab: Shady Fraud Job -->
+                            <div class="sim-page-content" id="sim-page-shady">
+                                <div class="shady-mock-job">
+                                    <div class="mock-job-header">
+                                        <div class="company-logo-placeholder logo-shady">💸</div>
+                                        <div class="job-meta-text">
+                                            <h3>Data Verification Agent (HOME OFFICE)</h3>
+                                            <p class="company-name">Apex Global Financial Systems</p>
+                                            <p class="post-time">Posted 10 minutes ago • Earn Quick Cash</p>
+                                        </div>
+                                    </div>
+                                    <div class="mock-job-body">
+                                        <div class="shady-warning-overlay">CLASSIFIED POSTING - USER DISCRETION ADVISED
+                                        </div>
+                                        <h4>URGENT VACANCY: WORK FROM YOUR HOME OFFICE</h4>
+                                        <p>Apex Global is looking for 10 candidates to process payments, verify
+                                            invoices, and run online ledger reports. Receive $350 daily processing
+                                            invoices.</p>
+                                        <p><strong>Requirements:</strong> Must have an active checking account and
+                                            Telegram app for communication. No resume required.</p>
+                                        <p><strong>Equipment Package:</strong> We supply a brand new MacBook Pro and
+                                            high-speed printer. However, candidates must pay a refundable
+                                            training/license deposit of $150 via cryptocurrency (Bitcoin/USDT) to
+                                            activate their corporate portal before shipment.</p>
+                                        <p><strong>Apply:</strong> Send messages to Telegram username:
+                                            @ApexGlobalCareers. Must start immediately.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Right: Extension Overlay mockup -->
+                    <div class="ext-mockup-pane">
+                        <div class="extension-widget">
+                            <div class="ext-body">
+                                <div class="ext-scan-card">
+                                    <div class="ext-header">
+                                        <div class="ext-logo">
+                                            <svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true">
+                                                <defs>
+                                                    <linearGradient id="lgb" x1="0" y1="0" x2="1" y2="1">
+                                                        <stop offset="0" stop-color="#4a68ff" />
+                                                        <stop offset="1" stop-color="#0b2fff" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <rect width="40" height="40" rx="11" fill="url(#lgb)" />
+                                                <path d="M20 8.5l9 3.3v7.2c0 5.6-3.7 9.9-9 12-5.3-2.1-9-6.4-9-12v-7.2z"
+                                                    fill="#fff" />
+                                                <path d="M15.8 20.2l3 3 5.6-6" stroke="#0b2fff" stroke-width="2.4"
+                                                    fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                            <span>Fraud Detector</span>
+                                        </div>
+                                        <span class="ext-badge">v1.0</span>
+                                    </div>
+                                    <div class="ext-status-info">
+                                        <p class="ext-current-domain">Site: <strong
+                                                id="ext-domain-text">linkedin.com</strong></p>
+                                    </div>
+
+                                    <button class="btn btn-primary ext-scan-btn" id="ext-run-scan-btn">
+                                        <span class="btn-text">One-Click Page Scan</span>
+                                        <div class="loader-spinner" style="display: none;"></div>
+                                    </button>
+
+                                </div>
+
+                                <div class="ext-loading-view" id="ext-loading-view" style="display: none;">
+                                    <div class="ext-progress-dots">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                    <p>Gemini AI is scanning headers and descriptions...</p>
+                                </div>
+
+                                <!-- Ext result overlay -->
+                                <div class="ext-result-display" id="ext-result-display" style="display: none;">
+                                    <div class="ext-result-banner" id="ext-banner-class">
+                                        <div class="ext-score-circle" id="ext-score-num">98</div>
+                                        <div>
+                                            <div class="ext-verdict" id="ext-verdict-title">SAFE</div><span
+                                                class="ext-verdict-sub">Trust verdict</span>
+                                        </div>
+                                    </div>
+                                    <div class="ext-summary" id="ext-summary-text">Verified official page. Clear
+                                        application channel.</div>
+
+                                    <div class="ext-risk-section" id="ext-pros-section"
+                                        style="display: none; background: rgba(0, 245, 160, 0.05); border: 1px solid rgba(0, 245, 160, 0.15);">
+                                        <p class="ext-risk-title"
+                                            style="color: var(--color-safe); margin-bottom: 0.25rem;">Positive Signals:
+                                        </p>
+                                        <ul class="ext-pros-items" id="ext-pros-items">
+                                            <!-- Ext pros -->
+                                        </ul>
+                                    </div>
+
+                                    <div class="ext-risk-section" id="ext-risk-section" style="display: none;">
+                                        <p class="ext-risk-title">Red Flags Found:</p>
+                                        <ul class="ext-risk-items" id="ext-risk-items">
+                                            <!-- Ext risk factors -->
+                                        </ul>
+                                    </div>
+
+                                    <div class="ext-risk-section" id="ext-missing-section"
+                                        style="display: none; background: rgba(241, 196, 15, 0.05); border: 1px solid rgba(241, 196, 15, 0.15);">
+                                        <p class="ext-risk-title"
+                                            style="color: var(--color-caution); margin-bottom: 0.25rem;">Missing Genuine
+                                            Factors:</p>
+                                        <ul class="ext-missing-items" id="ext-missing-items">
+                                            <!-- Ext missing factors -->
+                                        </ul>
+                                    </div>
+
+                                    <p class="ext-action-title">Action required</p>
+                                    <div class="ext-action-text" id="ext-action-text"></div>
+
+                                    <div class="ext-footer-actions">
+                                        <button class="btn btn-primary btn-sm" id="ext-action-btn">Apply
+                                            Securely</button>
+                                        <button class="btn btn-secondary btn-sm" id="ext-report-btn">Report</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chrome Install Notice -->
+                        <div class="extension-source-info">
+                            <span class="info-icon">💡</span>
+                            <p><strong>Install it:</strong> Follow the three steps below to add the extension to Chrome.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: VERIFIED JOBS -->
+            <section class="tab-content" id="tab-verified">
+                <div class="verified-header-section">
+                    <h2>Verified job postings</h2>
+                    <p>Browse listed openings with their trust scores.</p>
+                </div>
+
+                <div class="verified-jobs-grid" id="verified-jobs-container">
+                    <!-- Mock verified jobs rendered dynamically -->
+                    <div class="verified-job-card-skeleton">Loading verified listings...</div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL / PORTAL BRIDGE (Safe Apply Portal) -->
+    <div class="modal-overlay" id="safe-apply-modal">
+        <div class="modal-content glass-card">
+            <div class="portal-header">
+                <div class="portal-logo">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" stroke="#0b2fff" stroke-dasharray="4 4" />
+                        <path d="M12 15V9" stroke="#0b1020" />
+                        <path d="M9 12H15" stroke="#0b2fff" />
+                    </svg>
+                </div>
+                <h2>Safe Apply Gateway</h2>
+                <p>Establishing clean tunnel to: <span id="gateway-target-url"
+                        class="domain-highlight">google.com/careers</span></p>
+            </div>
+
+            <div class="portal-steps">
+                <div class="portal-step" id="step-dns">
+                    <div class="step-status"><span class="step-dot active"></span></div>
+                    <div class="step-info">
+                        <h4>Domain Inspection</h4>
+                        <p class="step-status-text">Verifying registrar registry and domain age...</p>
+                    </div>
+                </div>
+                <div class="portal-step" id="step-ssl">
+                    <div class="step-status"><span class="step-dot"></span></div>
+                    <div class="step-info">
+                        <h4>SSL Security Audit</h4>
+                        <p class="step-status-text">Pending...</p>
+                    </div>
+                </div>
+                <div class="portal-step" id="step-tokens">
+                    <div class="step-status"><span class="step-dot"></span></div>
+                    <div class="step-info">
+                        <h4>Privacy Scrubbing</h4>
+                        <p class="step-status-text">Pending...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portal-terminal">
+                <div class="terminal-body" id="portal-terminal-output">
+                    Initializing connection tunnel...
+                </div>
+            </div>
+
+            <div class="portal-footer">
+                <span class="portal-timer">Redirecting in <strong id="portal-timer-countdown">5</strong>
+                    seconds...</span>
+                <div class="portal-actions">
+                    <button class="btn btn-secondary" id="cancel-portal-btn">Cancel</button>
+                    <button class="btn btn-primary" id="bypass-portal-btn" disabled>Apply Immediately</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        (() => {
+            const d = document;
+            d.addEventListener('mousemove', e => { d.body.style.setProperty('--mx', e.pageX + 'px'); d.body.style.setProperty('--my', e.pageY + 'px') });
+            const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('in')), { threshold: .3 });
+            d.querySelectorAll('.install li').forEach((l, i) => { l.style.transitionDelay = i * 120 + 'ms'; io.observe(l) });
+            const vc = d.getElementById('verified-jobs-container');
+            if (vc) new MutationObserver(() => [...vc.children].forEach((c, i) => c.style.setProperty('--i', i))).observe(vc, { childList: true });
+            const b = d.getElementById('ext-run-scan-btn'), v = d.querySelector('.browser-viewport');
+            if (b && v) b.addEventListener('click', () => { v.classList.add('scanning'); setTimeout(() => v.classList.remove('scanning'), 2600) });
+        })();
+    </script>
+    <script>
+        (() => {
+            const g = document.querySelector('.scanner-grid'), v = document.getElementById('verdict-card'), b = document.getElementById('scan-submit-btn');
+            const sync = () => { if (v.style.display !== 'none') { g.dataset.step = 3; document.querySelector('.scanner-card').classList.remove('busy'); v.scrollIntoView({ behavior: "smooth", block: "nearest" }) } };
+            new MutationObserver(sync).observe(v, { attributes: true, attributeFilter: ['style'] });
+            b && b.addEventListener('click', () => { if (v.style.display === 'none') { g.dataset.step = 2; document.querySelector('.scanner-card').classList.add('busy'); setTimeout(() => document.querySelector('.scanner-card').classList.remove('busy'), 20000) } });
+            document.querySelectorAll('[data-scenario]').forEach(c => c.addEventListener('click', () => { g.dataset.step = 2; document.querySelector('.scanner-card').classList.add('busy') }));
+        })();
+    </script>
+</body>
+
+</html>
