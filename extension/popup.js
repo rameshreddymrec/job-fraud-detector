@@ -34,7 +34,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (tabs && tabs.length > 0) {
             activeTab = tabs[0];
             const parsedUrl = new URL(activeTab.url);
-            targetDomainText.textContent = parsedUrl.hostname;
+            targetDomainText.textContent = tab.url;
+            targetDomainText.title = tab.url;
         } else {
             targetDomainText.textContent = "No active tab detected";
             scanPageBtn.disabled = true;
