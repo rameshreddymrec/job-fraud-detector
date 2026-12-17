@@ -1,11 +1,11 @@
 <div align="center">
 
-# 🕵️ Recruitment Fraud Detector
+# 🕵️ AI-Based Detection of Fraudulent Job Postings
 
 **AI-powered platform that flags fake job postings using Gemini AI, giving job seekers a Trust Score before they apply**
 
 <a href="https://fraud-dectection.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-000000?style=for-the-badge&logo=vercel&logoColor=white"></a>
-<a href="https://github.com/DevikaKondapalli/Recruitment-Fraud-Detector"><img src="https://img.shields.io/badge/View%20Repo-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+<a href="https://github.com/rameshreddymrec/job-fraud-detector"><img src="https://img.shields.io/badge/View%20Repo-181717?style=for-the-badge&logo=github&logoColor=white"></a>
 <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
 <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white">
 <img src="https://img.shields.io/badge/Gemini%20AI-8E75FF?style=for-the-badge&logo=googlegemini&logoColor=white">
