@@ -1,7 +1,7 @@
 // GEMINI ANTIGRAVITY - CHROME EXTENSION POPUP LOGIC
 
 document.addEventListener("DOMContentLoaded", async () => {
-    const BACKEND_URL = "http://127.0.0.1:8085";
+    const BACKEND_URL = "https://job-fraud-detector-phi.vercel.app";
     
     // UI Elements
     const targetDomainText = document.getElementById("target-domain");
